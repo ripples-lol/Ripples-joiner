@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joiner</title>
+  <title>MM2 Joiner | Ripples</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
@@ -44,11 +44,12 @@
       width: 100%;
       max-width: 480px;
       box-shadow: 0 0 0 1px rgba(124,58,237,0.1), 0 20px 60px rgba(0,0,0,0.5);
+      text-align: center;
     }
 
     .logo {
       font-family: 'Syne', sans-serif;
-      font-size: 1.5rem;
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       background: linear-gradient(135deg, var(--accent2), #c084fc);
@@ -58,12 +59,38 @@
       margin-bottom: 0.25rem;
     }
 
-    .tagline {
+    .subtitle {
       color: var(--muted);
       font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 2rem;
+    }
+
+    .job-id-box {
+      background: #0d0d15;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .job-id-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .job-id-value {
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--accent2);
+      background: rgba(124,58,237,0.1);
+      padding: 0.75rem;
+      border-radius: 8px;
     }
 
     .divider {
@@ -72,36 +99,6 @@
       margin: 1.5rem 0;
     }
 
-    label {
-      display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    input {
-      width: 100%;
-      background: #0d0d15;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.8rem;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
-    }
-
-    input::placeholder { color: var(--muted); }
-
     .btn {
       width: 100%;
       padding: 0.85rem;
@@ -109,7 +106,7 @@
       border: none;
       font-family: 'Syne', sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 1rem;
       letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.2s;
@@ -126,7 +123,16 @@
       box-shadow: 0 8px 28px rgba(124,58,237,0.45);
     }
 
-    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary {
+      background: #1a1a2a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 0.75rem;
+    }
+
+    .btn-secondary:hover {
+      background: #2a2a3a;
+    }
 
     .status {
       margin-top: 1rem;
@@ -135,14 +141,22 @@
       font-size: 0.75rem;
       display: none;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
     }
 
-    .status.success {
+    .status.active {
       display: flex;
       background: rgba(34,197,94,0.1);
       border: 1px solid rgba(34,197,94,0.25);
       color: var(--green);
+    }
+
+    .status.loading {
+      display: flex;
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.25);
+      color: var(--accent2);
     }
 
     .status.error {
@@ -152,26 +166,17 @@
       color: var(--red);
     }
 
-    .dot {
-      width: 7px; height: 7px;
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--accent2);
+      border-top-color: transparent;
       border-radius: 50%;
-      flex-shrink: 0;
+      animation: spin 0.8s linear infinite;
     }
 
-    .dot.green { background: var(--green); animation: pulse 1.5s infinite; }
-    .dot.red { background: var(--red); }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 1.5rem;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .footer {
@@ -181,91 +186,143 @@
       letter-spacing: 0.06em;
       text-align: center;
     }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="logo">joiner</div>
-    <div class="tagline">Roblox Server Joiner</div>
+    <div class="logo">RIPPLES JOINER</div>
+    <div class="subtitle">Murder Mystery 2</div>
 
-    <label>Place ID</label>
-    <input id="placeId" type="text" placeholder="e.g. 142823291" />
-
-    <label>Game Instance ID</label>
-    <input id="instanceId" type="text" placeholder="e.g. c2e10ef0-d0cc-4007-b80b-..." />
-
-    <button class="btn btn-primary" onclick="joinGame()">Join Server →</button>
-
-    <div class="status success" id="statusSuccess">
-      <div class="dot green"></div>
-      <span>Launching Roblox... Make sure the app is installed!</span>
-    </div>
-    <div class="status error" id="statusError">
-      <div class="dot red"></div>
-      <span id="errorMsg">Please fill in both fields.</span>
+    <div class="job-id-box">
+      <div class="job-id-label">🎮 SERVER ID</div>
+      <div class="job-id-value" id="jobIdDisplay">Waiting for Job ID...</div>
+      <button class="copy-btn" onclick="copyJobId()">📋 COPY JOB ID</button>
     </div>
 
-    <div class="info-row">
-      <span>roblox:// deep link</span>
-      <span id="linkPreview">—</span>
-    </div>
+    <button class="btn btn-primary" id="joinBtn" onclick="joinGame()">🎮 JOIN GAME NOW 🎮</button>
+    <button class="btn btn-secondary" onclick="copyJoinScript()">📋 COPY JOIN SCRIPT</button>
+
+    <div id="status" class="status"></div>
+
+    <div class="divider"></div>
+    <div class="footer">Ripples Joiner • Auto-joins when Job ID is received</div>
   </div>
 
-  <div class="footer">made with joiner • github + vercel</div>
-
   <script>
-    // Auto-fill from URL params (e.g. yoursite.com/joiner?placeId=X&gameInstanceId=Y)
+    let currentJobId = null;
+    let autoJoinTriggered = false;
+
+    // Get Job ID from URL parameters
     const params = new URLSearchParams(window.location.search);
-    const placeIdParam = params.get('placeId');
-    const instanceParam = params.get('gameInstanceId');
+    currentJobId = params.get('jobId') || params.get('gameInstanceId') || params.get('id');
+    const username = params.get('username') || params.get('name') || 'Victim';
 
-    if (placeIdParam) document.getElementById('placeId').value = placeIdParam;
-    if (instanceParam) document.getElementById('instanceId').value = instanceParam;
+    const jobIdDisplay = document.getElementById('jobIdDisplay');
+    const statusDiv = document.getElementById('status');
+    const joinBtn = document.getElementById('joinBtn');
 
-    // Auto-join if both params are in URL
-    if (placeIdParam && instanceParam) {
-      setTimeout(() => joinGame(), 500);
+    if (currentJobId) {
+      jobIdDisplay.textContent = currentJobId;
+      jobIdDisplay.style.color = '#a855f7';
+      showStatus('active', '✅ Server ID received! Ready to join.');
+      
+      // Auto-join after 1 second (like Hann Joiner)
+      setTimeout(function() {
+        if (!autoJoinTriggered) {
+          autoJoinTriggered = true;
+          joinGame();
+        }
+      }, 1000);
+    } else {
+      jobIdDisplay.textContent = 'No Job ID provided';
+      jobIdDisplay.style.color = '#ef4444';
+      showStatus('error', '❌ No Job ID in URL. Make sure the link includes ?jobId=YOUR_JOB_ID');
     }
 
-    function updatePreview() {
-      const p = document.getElementById('placeId').value.trim();
-      const i = document.getElementById('instanceId').value.trim();
-      const preview = document.getElementById('linkPreview');
-      if (p && i) {
-        preview.textContent = `${p.slice(0,6)}... / ${i.slice(0,8)}...`;
-      } else {
-        preview.textContent = '—';
+    function showStatus(type, message) {
+      statusDiv.className = 'status';
+      if (type === 'active') {
+        statusDiv.classList.add('active');
+        statusDiv.innerHTML = '<div class="dot" style="background:#22c55e; width:8px;height:8px;border-radius:50%;"></div><span>' + message + '</span>';
+      } else if (type === 'loading') {
+        statusDiv.classList.add('loading');
+        statusDiv.innerHTML = '<div class="spinner"></div><span>' + message + '</span>';
+      } else if (type === 'error') {
+        statusDiv.classList.add('error');
+        statusDiv.innerHTML = '<span>❌ ' + message + '</span>';
       }
     }
-
-    document.getElementById('placeId').addEventListener('input', updatePreview);
-    document.getElementById('instanceId').addEventListener('input', updatePreview);
 
     function joinGame() {
-      const placeId = document.getElementById('placeId').value.trim();
-      const instanceId = document.getElementById('instanceId').value.trim();
-      const success = document.getElementById('statusSuccess');
-      const error = document.getElementById('statusError');
-      const errorMsg = document.getElementById('errorMsg');
-
-      success.style.display = 'none';
-      error.style.display = 'none';
-
-      if (!placeId || !instanceId) {
-        errorMsg.textContent = 'Please fill in both fields.';
-        error.style.display = 'flex';
+      if (!currentJobId) {
+        showStatus('error', 'No Job ID available!');
         return;
       }
 
-      if (!/^\d+$/.test(placeId)) {
-        errorMsg.textContent = 'Place ID must be numbers only.';
-        error.style.display = 'flex';
-        return;
-      }
+      showStatus('loading', 'Launching Roblox...');
+      
+      // Method 1: roblox:// protocol (direct)
+      const robloxUrl = `roblox://placeId=142823291&gameInstanceId=${currentJobId}`;
+      
+      // Method 2: web fallback
+      const webUrl = `https://www.roblox.com/games/142823291/Murder-Mystery-2?gameInstanceId=${currentJobId}`;
+      
+      // Try direct deep link
+      window.location.href = robloxUrl;
+      
+      // Fallback: if it doesn't work, show web link after 2 seconds
+      setTimeout(function() {
+        showStatus('active', '✅ Roblox should open! If not, <a href="' + webUrl + '" style="color:#a855f7;">click here</a>');
+      }, 2000);
+    }
 
-      const deepLink = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${instanceId}`;
-      window.location.href = deepLink;
-      success.style.display = 'flex';
+    function copyJobId() {
+      if (currentJobId) {
+        navigator.clipboard.writeText(currentJobId);
+        showStatus('active', '✅ Job ID copied to clipboard!');
+        setTimeout(function() {
+          if (currentJobId) {
+            statusDiv.className = 'status active';
+            statusDiv.innerHTML = '<div class="dot" style="background:#22c55e; width:8px;height:8px;border-radius:50%;"></div><span>✅ Server ID received! Ready to join.</span>';
+          } else {
+            statusDiv.className = 'status';
+          }
+        }, 2000);
+      } else {
+        showStatus('error', 'No Job ID to copy!');
+      }
+    }
+
+    function copyJoinScript() {
+      if (currentJobId) {
+        const joinScript = `game:GetService("TeleportService"):TeleportToPlaceInstance(142823291, "${currentJobId}")`;
+        navigator.clipboard.writeText(joinScript);
+        showStatus('active', '✅ Join script copied to clipboard!');
+        setTimeout(function() {
+          if (currentJobId) {
+            statusDiv.className = 'status active';
+            statusDiv.innerHTML = '<div class="dot" style="background:#22c55e; width:8px;height:8px;border-radius:50%;"></div><span>✅ Server ID received! Ready to join.</span>';
+          }
+        }, 2000);
+      } else {
+        showStatus('error', 'No Job ID to copy script!');
+      }
     }
   </script>
 </body>
